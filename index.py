@@ -1,50 +1,81 @@
-# Relatório de Vendas da Equipe
 
-qtd_vendedores = int(input("Quantos vendedores? "))
-qtd_dias = int(input("Quantos dias serão analisados? "))
+perguntas = [
+    {
+        "pergunta": "Qual é a capital do Brasil?",
+        "alternativas": ["A) Rio de Janeiro", "B) Brasília", "C) São Paulo", "D) Salvador"],
+        "correta": "B"
+    },
+    {
+        "pergunta": "Quanto é 5 x 6?",
+        "alternativas": ["A) 25", "B) 35", "C) 30", "D) 40"],
+        "correta": "C"
+    },
+    {
+        "pergunta": "Qual planeta é conhecido como planeta vermelho?",
+        "alternativas": ["A) Marte", "B) Júpiter", "C) Vênus", "D) Saturno"],
+        "correta": "A"
+    },
+    {
+        "pergunta": "Quantos lados tem um triângulo?",
+        "alternativas": ["A) 2", "B) 3", "C) 4", "D) 5"],
+        "correta": "B"
+    },
+    {
+        "pergunta": "Qual linguagem estamos usando neste programa?",
+        "alternativas": ["A) Java", "B) C++", "C) Python", "D) PHP"],
+        "correta": "C"
+    }
+]
 
-total_equipe = 0
-maior_venda = 0
-melhor_vendedor = ""
-maior_total_vendedor = 0
 
-for i in range(qtd_vendedores):
-    print(f"\nVendedor {i + 1}")
+total_partidas = 0
+total_pontos = 0
+melhor_pontuacao = 0
 
-    nome = input("Nome: ")
+jogar_novamente = "sim"
 
-    total_vendedor = 0
-    dias_folga = 0
+while jogar_novamente.lower() == "sim":
 
-    for j in range(qtd_dias):
-        venda = float(input(f"Venda do dia {j + 1}: R$ "))
+    print("\n=== NOVA PARTIDA ===")
 
-        if venda < 0:
-            continue
+    pontos_partida = 0
 
-        if venda == 0:
-            dias_folga += 1
+   
+    for i, questao in enumerate(perguntas, start=1):
+
+        print(f"\nPergunta {i}:")
+        print(questao["pergunta"])
+
+        for alternativa in questao["alternativas"]:
+            print(alternativa)
+
+        resposta = input("Digite a alternativa: ").upper()
+
+        if resposta == questao["correta"]:
+            print("Você acertou!")
+            pontos_partida += 1
         else:
-            total_vendedor += venda
+            print(f"Você errou! A resposta correta era {questao['correta']}.")
 
-            if venda > maior_venda:
-                maior_venda = venda
+   
+    print(f"\nPontuação da partida: {pontos_partida}/5")
 
-    media = total_vendedor / qtd_dias
+    total_partidas += 1
+    total_pontos += pontos_partida
 
-    print("\nResumo do vendedor")
-    print("Nome:", nome)
-    print("Total vendido: R$", total_vendedor)
-    print("Média por dia: R$", media)
-    print("Dias de folga:", dias_folga)
+    if pontos_partida > melhor_pontuacao:
+        melhor_pontuacao = pontos_partida
 
-    total_equipe += total_vendedor
+    jogar_novamente = input(
+        "\nDeseja jogar novamente? (sim/não): "
+    ).lower()
 
-    if total_vendedor > maior_total_vendedor:
-        maior_total_vendedor = total_vendedor
-        melhor_vendedor = nome
 
-print("\n===== RELATÓRIO FINAL =====")
-print("Total vendido pela equipe: R$", total_equipe)
-print("Vendedor que mais vendeu:", melhor_vendedor)
-print("Maior venda em um único dia: R$", maior_venda)
+media = total_pontos / total_partidas
+
+print("\n===== RESUMO GERAL =====")
+print(f"Total de partidas jogadas: {total_partidas}")
+print(f"Soma de todos os pontos: {total_pontos}")
+print(f"Melhor pontuação em uma partida: {melhor_pontuacao}")
+print(f"Média de pontos por partida: {media:.2f}")
+print("Fim do jogo!")
